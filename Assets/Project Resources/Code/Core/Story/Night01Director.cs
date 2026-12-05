@@ -117,6 +117,7 @@ namespace CampfireFriends.Story
                 case Night01Flag.SecurityCircuitOn:
                     Say(13);
                     Enter(Night01Sequence.Cabin6);
+                    CheckAfternoonComplete();
                     break;
                 case Night01Flag.RecCircuitOn: Say(20); break;
 
@@ -131,17 +132,14 @@ namespace CampfireFriends.Story
                     Enter(Night01Sequence.Perimeter);
                     Requested?.Invoke(Night01Request.Dusk);
                     Say(19, after: 8f);
+                    CheckAfternoonComplete();
                     break;
 
                 case Night01Flag.LeisureNoticed: Say(21); break;
                 case Night01Flag.EntrySignReported: Say(22); break;
                 case Night01Flag.DiningHallInspected:
                 case Night01Flag.PerimeterInspected:
-                    if (_state.Has(Night01Flag.DiningHallInspected) && _state.Has(Night01Flag.PerimeterInspected))
-                    {
-                        Enter(Night01Sequence.Finale);
-                        Requested?.Invoke(Night01Request.Night);
-                    }
+                    CheckAfternoonComplete();
                     break;
 
                 case Night01Flag.CabinKnocksPlayed:
@@ -166,6 +164,14 @@ namespace CampfireFriends.Story
                 case Night01Flag.ReportTrespass: Close(31); break;
                 case Night01Flag.ReportUnknown: Close(32); break;
             }
+        }
+
+        private void CheckAfternoonComplete()
+        {
+            if (Sequence >= Night01Sequence.Finale || !_state.Has(Night01Flag.SecurityCircuitOn |
+                Night01Flag.Cabin06Secured | Night01Flag.DiningHallInspected | Night01Flag.PerimeterInspected)) return;
+            Enter(Night01Sequence.Finale);
+            Requested?.Invoke(Night01Request.Night);
         }
 
         /// <summary>The report is filed: the owner answers it, signs off, and Night 1 is done.</summary>

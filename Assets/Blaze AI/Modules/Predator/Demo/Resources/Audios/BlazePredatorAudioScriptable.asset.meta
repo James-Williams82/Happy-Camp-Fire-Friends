@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f15f9ea5218a6f945a344d2c80ba6902
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Demo/Resources/Audios/BlazePredatorAudioScriptable.asset
+  uploadId: 755761

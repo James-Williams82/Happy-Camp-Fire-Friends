@@ -112,6 +112,7 @@ namespace CampfireFriends.Network
             }
 
             if (mode == GameMode.Client) FollowHostMode();
+            runnerObject.AddComponent<CrewVoice>();
 
             // Networked construction replaces the offline one; its pieces go with it.
             if (_offlineBackend != null) Destroy(_offlineBackend.gameObject);
@@ -154,7 +155,11 @@ namespace CampfireFriends.Network
         public void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
         {
             if (runner.IsServer && _avatarPrefab != null)
-                _avatars[player] = runner.Spawn(_avatarPrefab, Vector3.zero, Quaternion.identity, player);
+            {
+                var avatar = runner.Spawn(_avatarPrefab, Vector3.zero, Quaternion.identity, player);
+                _avatars[player] = avatar;
+                runner.SetPlayerObject(player, avatar);
+            }
             Changed?.Invoke();
         }
 

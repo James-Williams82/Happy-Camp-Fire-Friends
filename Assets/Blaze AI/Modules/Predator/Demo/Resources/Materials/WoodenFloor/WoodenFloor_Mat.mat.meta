@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e51f8275c87dbfd42a8e90164c0c808e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Demo/Resources/Materials/WoodenFloor/WoodenFloor_Mat.mat
+  uploadId: 755761

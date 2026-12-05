@@ -16,6 +16,7 @@ namespace CampfireFriends.Network
                 HeadRotation = Quaternion.identity,
                 LeftRotation = Quaternion.identity,
                 RightRotation = Quaternion.identity,
+                Character = (byte)Story.GuardIdentity.Local,
             };
 
             if (_head != null) _head.GetPositionAndRotation(out input.HeadPosition, out input.HeadRotation);

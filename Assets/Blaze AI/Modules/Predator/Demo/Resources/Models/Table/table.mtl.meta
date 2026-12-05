@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: be83a10dfe86dd144b22261c8d951d5a
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Demo/Resources/Models/Table/table.mtl
+  uploadId: 755761

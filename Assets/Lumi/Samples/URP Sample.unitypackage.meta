@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 62633681de0479448872613199df4e05
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Samples/URP Sample.unitypackage
+  uploadId: 732944

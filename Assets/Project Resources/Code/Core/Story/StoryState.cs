@@ -41,12 +41,17 @@ namespace CampfireFriends.Story
         ReportUnknown = 1L << 31,
         Completed = 1L << 32,
         FuelCollected = 1L << 33,
+        FrontGateOpened = 1L << 34,
     }
 
     /// <summary>The story's raised flags. Raising is idempotent; a sync announces only what's new.</summary>
     public sealed class StoryState
     {
         public long Flags { get; private set; }
+        public Night01Flag LocalEquipment { get; private set; }
+
+        public void CollectLocalEquipment(Night01Flag equipment) => LocalEquipment |= equipment
+            & (Night01Flag.RadioCheckIn | Night01Flag.FlashlightCollected | Night01Flag.MapInspected);
 
         /// <summary>A flag went up. <c>live</c> is false when catching up on join, so reactions skip their sounds.</summary>
         public event Action<Night01Flag, bool> Raised;

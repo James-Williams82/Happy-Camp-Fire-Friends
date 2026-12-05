@@ -1,0 +1,19 @@
+# ninja log v5
+113	8903	8178777051018788	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	ba520c618662c705
+89	8898	8178777051018788	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	eec0ece2d7af3980
+100	8893	8178777051064380	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	4ac494db324e0638
+149	9236	8178777054735853	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	177c9f54a61a95ff
+72	8920	8178777051512034	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	8f3f24dd8ac14985
+135	8912	8178777051436555	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	5b14f043e7058443
+9314	9520	8178777057635314	C:/Users/james/Documents/GitHub/Happy-Camp-Fire-Friends/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2z7ce1r4/obj/arm64-v8a/libgame.so	71f1017360678399
+47	9313	8178777055508253	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	9ffe7cddad7f53b1
+124	9192	8178777054272400	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	dce57289a5876612
+121	14288	8178804530851554	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	ba520c618662c705
+81	14312	8178804530851554	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	eec0ece2d7af3980
+96	14315	8178804530866629	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	4ac494db324e0638
+133	14318	8178804531107539	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	5b14f043e7058443
+110	14320	8178804531359228	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	8f3f24dd8ac14985
+146	14682	8178804535174301	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	dce57289a5876612
+44	14727	8178804535633152	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	9ffe7cddad7f53b1
+157	14832	8178804536662084	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	177c9f54a61a95ff
+14832	15135	8178804539661070	C:/Users/james/Documents/GitHub/Happy-Camp-Fire-Friends/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2z7ce1r4/obj/arm64-v8a/libgame.so	71f1017360678399

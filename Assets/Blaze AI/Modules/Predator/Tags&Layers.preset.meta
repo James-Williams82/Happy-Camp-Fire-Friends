@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c3cbea093f0fb834c9a104ae54a5fcf4
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Tags&Layers.preset
+  uploadId: 755761

@@ -46,7 +46,7 @@ namespace CampfireFriends.Locomotion
         [SerializeField, Range(0f, 6f)] private float _jumpSpeed = 3.4f;
 
         [Header("Sprint")]
-        [SerializeField, Min(1f)] private float _sprintSeconds = 6f;
+        [SerializeField, Min(1f)] private float _sprintSeconds = 10f;
         [SerializeField, Min(1f)] private float _refillSeconds = 8f;
 
         [Tooltip("What can be stood on and walked into.")]
@@ -84,7 +84,8 @@ namespace CampfireFriends.Locomotion
 
             var axis = OVRInput.Get(OVRInput.Axis2D.PrimaryThumbstick, _stick);
             bool moving = axis.magnitude > _deadZone;
-            bool sprintHeld = OVRInput.Get(OVRInput.Axis1D.PrimaryIndexTrigger, _stick) > 0.5f;
+            bool sprintHeld = !Story.HipEquipmentRig.IsHolding(_head, _stick == OVRInput.Controller.LTouch)
+                && OVRInput.Get(OVRInput.Axis1D.PrimaryIndexTrigger, _stick) > 0.5f;
             Sprinting = Stamina.Tick(moving && sprintHeld, dt);
 
             if (moving)

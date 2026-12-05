@@ -93,6 +93,14 @@ namespace CampfireFriends.Construction
             }
 
             var input = _input != null ? _input.Poll() : BuildInputFrame.Empty;
+            if (!Story.Stories.CanUseFieldTools)
+            {
+                if (State.IsBuilding) State.ToggleBuild();
+                ReportMode();
+                HideViews();
+                UpdateUsing(input.Confirm);
+                return;
+            }
             ApplyCommands(input);
             DropVanishedSelection();
             ReportMode();
@@ -134,6 +142,7 @@ namespace CampfireFriends.Construction
         /// <summary>Picks a palette piece and starts placing it.</summary>
         public void SelectPiece(int index)
         {
+            if (!Story.Stories.CanUseFieldTools) return;
             Pick(index);
             ReportMode();
         }

@@ -12,7 +12,7 @@ namespace CampfireFriends.Story
     public class StoryZone : StoryListener
     {
         // Stored as bits: Night 1 has more facts than an int-sized enum holds.
-        private Night01Flag RaisesFlag => (Night01Flag)_raises;
+        internal Night01Flag RaisesFlag => (Night01Flag)_raises;
         private Night01Flag RequiresFlag => (Night01Flag)_requires;
 
         [SerializeField] private long _raises;

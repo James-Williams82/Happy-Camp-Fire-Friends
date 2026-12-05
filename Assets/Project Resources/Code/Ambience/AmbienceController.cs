@@ -13,6 +13,17 @@ namespace CampfireFriends.Ambience
     public class AmbienceController : MonoBehaviour
     {
         [SerializeField] private AmbienceProfile _profile;
+        [SerializeField] private bool _playMusicBed = true;
+        [SerializeField] private WorldBed[] _worldBeds = new WorldBed[0];
+
+        [System.Serializable]
+        private sealed class WorldBed
+        {
+            public AudioSource Source;
+            public AnimationCurve Volume = AnimationCurve.Constant(0f, 24f, 1f);
+            [Tooltip("Optional light whose enabled state controls this sound.")]
+            public Light ActivityLight;
+        }
 
         [Tooltip("The player's head. Scattered sounds are placed around it.")]
         [SerializeField] private Transform _listener;
@@ -50,8 +61,10 @@ namespace CampfireFriends.Ambience
             _beds = new AudioSource[_profile.Beds.Length];
             for (int i = 0; i < _beds.Length; i++)
             {
-                var clip = Pick(_profile.Beds[i].Clips);
-                if (clip != null) _beds[i] = Loop($"Bed {_profile.Beds[i].Id}", clip);
+                var bed = _profile.Beds[i];
+                if (!_playMusicBed && bed.Id == "music") continue;
+                var clip = Pick(bed.Clips);
+                if (clip != null) _beds[i] = Loop($"Bed {bed.Id}", clip);
             }
 
             _timers = new ScatterTimer[_profile.Scatters.Length];
@@ -86,7 +99,19 @@ namespace CampfireFriends.Ambience
             _rustle.volume = master * Mathf.Max(0f, _profile.Rustle.Volume.Evaluate(hour)) * gust * gust;
 
             for (int i = 0; i < _beds.Length; i++)
-                if (_beds[i] != null) _beds[i].volume = master * Mathf.Max(0f, _profile.Beds[i].Volume.Evaluate(hour));
+                if (_beds[i] != null) Fade(_beds[i], master * Mathf.Max(0f, _profile.Beds[i].Volume.Evaluate(hour)));
+
+            foreach (var bed in _worldBeds)
+            {
+                var source = bed.Source;
+                if (!source || !source.isActiveAndEnabled || !source.clip) continue;
+                bool available = !bed.ActivityLight || bed.ActivityLight.isActiveAndEnabled;
+                float target = available ? master * Mathf.Max(0f, bed.Volume.Evaluate(hour)) : 0f;
+                Fade(source, target);
+                if (AudioListener.pause) continue;
+                if (target > 0f && !source.isPlaying) source.Play();
+                else if (target == 0f && source.volume == 0f && source.isPlaying) source.Stop();
+            }
 
             for (int i = 0; i < _timers.Length; i++)
             {
@@ -94,6 +119,21 @@ namespace CampfireFriends.Ambience
                 float presence = Mathf.Clamp01(layer.Presence.Evaluate(hour));
                 if (_timers[i].Tick(Time.deltaTime, presence) && _scatterClips[i].Length > 0)
                     PlayScattered(layer, _scatterClips[i], _timers[i], master);
+            }
+        }
+
+        private static void Fade(AudioSource source, float target)
+        {
+            source.volume = Mathf.MoveTowards(source.volume, target, 0.35f * Time.unscaledDeltaTime);
+        }
+
+        private void OnDisable()
+        {
+            foreach (var bed in _worldBeds)
+            {
+                if (!bed.Source) continue;
+                bed.Source.Stop();
+                bed.Source.volume = 0f;
             }
         }
 

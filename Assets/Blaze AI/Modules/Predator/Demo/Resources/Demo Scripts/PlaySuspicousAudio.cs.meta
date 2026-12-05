@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 2e916f45dc72e6e4683e8a7609cc1b8e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Demo/Resources/Demo Scripts/PlaySuspicousAudio.cs
+  uploadId: 755761

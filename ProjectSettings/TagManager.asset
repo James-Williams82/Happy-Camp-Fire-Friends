@@ -31,6 +31,7 @@ TagManager:
   - QDSUIBackplate
   - QDSUILineDrawing
   - QDSUIToggleThumbnail
+  - Enemy
   layers:
   - Default
   - TransparentFX

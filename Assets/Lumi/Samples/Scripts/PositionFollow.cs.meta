@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ce8c4d42f3d14594d8d9bda80d116da8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Samples/Scripts/PositionFollow.cs
+  uploadId: 732944

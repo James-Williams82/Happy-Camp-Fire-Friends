@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: e2c3fbf9bffeb8b4692794dbd8b27745
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Scripts/LumiLight.cs
+  uploadId: 732944

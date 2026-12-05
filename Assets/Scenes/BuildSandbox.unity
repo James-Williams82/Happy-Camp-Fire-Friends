@@ -9801,7 +9801,7 @@ MonoBehaviour:
   _radius: 0.25
   _gravity: 9.8
   _jumpSpeed: 3.4
-  _sprintSeconds: 6
+  _sprintSeconds: 10
   _refillSeconds: 8
   _layers:
     serializedVersion: 2

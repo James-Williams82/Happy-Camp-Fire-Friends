@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 632851a11685fd148b67c55ff07b62a6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Samples/Animations/Idle.anim
+  uploadId: 732944

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 688af064eb76b1a42b3e1ec1d2d8b76d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Scripts/Editor/LumiLightInspector.cs
+  uploadId: 732944

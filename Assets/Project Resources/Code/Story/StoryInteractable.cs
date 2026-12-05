@@ -1,4 +1,5 @@
 using Oculus.Interaction;
+using Oculus.Interaction.Surfaces;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -11,10 +12,14 @@ namespace CampfireFriends.Story
     /// what it does, or what it still needs ("Needs fuel"): while the ray is on it, and whenever
     /// the guard is close and it isn't done yet, so a room's jobs can be seen at a glance.
     /// </summary>
+    [RequireComponent(typeof(ColliderSurface))]
+    [RequireComponent(typeof(RayInteractable))]
     public class StoryInteractable : StoryListener
     {
+        internal static event System.Action<IStoryAuthority> RadioCollectedLocally;
+
         // Stored as bits: Night 1 has more facts than an int-sized enum holds.
-        private Night01Flag RaisesFlag => (Night01Flag)_raises;
+        internal Night01Flag RaisesFlag => (Night01Flag)_raises;
         private Night01Flag RequiresFlag => (Night01Flag)_requires;
 
         [SerializeField, Interface(typeof(IInteractableView))] private Object _interactable;
@@ -35,6 +40,9 @@ namespace CampfireFriends.Story
         [Tooltip("For this player only (equipping their own flashlight).")]
         public UnityEvent UsedLocally = new UnityEvent();
 
+        [Tooltip("Fires for this player when used before its required story facts are ready.")]
+        public UnityEvent RejectedLocally = new UnityEvent();
+
         [Tooltip("Can be used again by each player even once the fact is known (flashlights: one each).")]
         [SerializeField] private bool _repeatable;
 
@@ -45,6 +53,15 @@ namespace CampfireFriends.Story
         private bool _usedHere;
         private bool _hovered;
         private Transform _viewer;
+        private System.Func<bool> _canUse;
+
+        internal void ConfigureLockerEquipment(RayInteractable ray, Night01Flag item, System.Func<bool> canUse)
+        {
+            _interactable = ray;
+            _raises = (long)item;
+            _repeatable = true;
+            _canUse = canUse;
+        }
 
         protected override void OnEnable()
         {
@@ -62,12 +79,16 @@ namespace CampfireFriends.Story
 
         protected override void OnFlag(Night01Flag flag, bool live)
         {
-            if (flag == RaisesFlag && !_repeatable)
+            if (flag == RaisesFlag && !PerGuard)
                 foreach (var go in _hideWhenDone) if (go != null) go.SetActive(false);
         }
 
         private bool Ready => Story != null && (RequiresFlag == Night01Flag.None || Story.State.Has(RequiresFlag));
-        private bool Done => Story != null && Story.State.Has(RaisesFlag) && (!_repeatable || _usedHere);
+        private bool PerGuard => _repeatable || RaisesFlag == Night01Flag.RadioCheckIn || RaisesFlag == Night01Flag.MapInspected;
+        private IStoryAuthority _usedWithStory;
+        private bool Done => Story != null && (PerGuard
+            ? _usedHere && ReferenceEquals(_usedWithStory, Story)
+            : Story.State.Has(RaisesFlag));
 
         private void OnStateChanged(InteractableStateChangeArgs args)
         {
@@ -75,10 +96,18 @@ namespace CampfireFriends.Story
             ShowLabel(_hovered);
 
             if (args.PreviousState != InteractableState.Select || args.NewState == InteractableState.Select) return;
-            if (Story == null || !Stories.Running || !Ready || Done) return;
+            if (Story == null || !Stories.Running || Done || (_canUse != null && !_canUse())) return;
+            if (!Ready)
+            {
+                RejectedLocally.Invoke();
+                return;
+            }
 
             _usedHere = true;
+            _usedWithStory = Story;
+            Story.State.CollectLocalEquipment(RaisesFlag);
             UsedLocally.Invoke();
+            if (RaisesFlag == Night01Flag.RadioCheckIn) RadioCollectedLocally?.Invoke(Story);
             Story.Raise(RaisesFlag);
             ShowLabel(true);
         }

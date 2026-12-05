@@ -52,7 +52,8 @@ namespace CampfireFriends.Construction
             _confirmPressed = false;
         }
 
-        private void OnSelected() => _confirmPressed = _ray == null || !_ray.HasInteractable;
+        private void OnSelected() => _confirmPressed = !Story.HipEquipmentRig.IsHolding(this, left: false)
+            && (_ray == null || !_ray.HasInteractable);
 
         public override BuildInputFrame Poll()
         {
@@ -64,7 +65,8 @@ namespace CampfireFriends.Construction
             var down = PressedThisFrame();
             frame.ToggleBuild = (down & _toggleBuild) != 0;
             frame.Rotate = (down & _rotate) != 0;
-            frame.Back = (down & _back) != 0;
+            frame.Back = (down & _back) != 0 && !Story.HipEquipmentRig.IsHolding(this, left: false, radioOnly: true)
+                && !Story.HipEquipmentRig.IsHolding(this, left: true, radioOnly: true);
             return frame;
         }
 

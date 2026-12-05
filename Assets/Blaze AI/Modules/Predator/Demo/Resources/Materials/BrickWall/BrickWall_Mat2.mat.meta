@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 91f016b10627fec4dbb612773b21a0d2
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Demo/Resources/Materials/BrickWall/BrickWall_Mat2.mat
+  uploadId: 755761

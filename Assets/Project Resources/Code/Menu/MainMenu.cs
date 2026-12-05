@@ -4,6 +4,7 @@ using CampfireFriends.Arrival;
 using CampfireFriends.Game;
 using CampfireFriends.Network;
 using CampfireFriends.Shifts;
+using CampfireFriends.Story;
 using TMPro;
 using UnityEngine;
 
@@ -24,15 +25,20 @@ namespace CampfireFriends.Menu
         [SerializeField] private LocalShiftClock _clock;
         [SerializeField] private Ferry _ferry;
         [SerializeField] private PlankButton _bell;
+        [SerializeField] private VanArrival _van;
 
         [Tooltip("The signpost itself; hidden once the ferry leaves.")]
         [SerializeField] private GameObject _sign;
 
         [SerializeField, Min(0f)] private float _fadeSeconds = 1f;
 
-        private enum Page { Title, Modes, Party, Boarding, Credits }
+        private enum Page { Title, Modes, Party, Characters, VanReady, VanRide, Boarding, Credits }
         private Page _page;
         private bool _started;
+        private Action _connect;
+        private bool _wantsNetwork;
+        private float _vanStartsAt;
+        private int _waitingFor;
 
         private void Start()
         {
@@ -78,10 +84,18 @@ namespace CampfireFriends.Menu
                 case Page.Party:
                     return new (string, bool, Action)[]
                     {
-                        ("PLAY SOLO", true, () => Begin(null)),
-                        ("HOST", _session != null, () => Begin(() => _session.Host())),
-                        ("JOIN", _session != null, () => Begin(() => _session.Join())),
+                        ("PLAY SOLO", true, () => SelectGuard(null)),
+                        ("HOST", _session != null, () => SelectGuard(_session.Host)),
+                        ("JOIN", _session != null, () => SelectGuard(_session.Join)),
                         ("BACK", true, () => Show(Page.Modes)),
+                    };
+                case Page.Characters:
+                    return new (string, bool, Action)[]
+                    {
+                        CharacterPlank(GuardCharacter.Robert),
+                        CharacterPlank(GuardCharacter.Sarah),
+                        CharacterPlank(GuardCharacter.Daniel),
+                        CharacterPlank(GuardCharacter.Michael),
                     };
                 case Page.Credits:
                     return new (string, bool, Action)[] { ("BACK", true, () => Show(Page.Title)) };
@@ -117,6 +131,29 @@ namespace CampfireFriends.Menu
             Show(Page.Party);
         }
 
+        private void SelectGuard(Action connect)
+        {
+            _connect = connect;
+            _wantsNetwork = connect != null;
+            if (GameModes.Selected == GameMode.Story) Show(Page.Characters);
+            else Begin(connect);
+        }
+
+        private (string label, bool enabled, Action action) CharacterPlank(GuardCharacter character) =>
+            ($"{GuardIdentity.Name(character)}\n<size=65%>{GuardIdentity.Role(character)}</size>", true, () =>
+            {
+                GuardIdentity.Local = character;
+                Begin(_connect);
+            });
+
+        private void StartHostVan()
+        {
+            if (Stories.Current is not NetworkStory story || !story.HasStateAuthority) return;
+            _van.Prepare(story);
+            _van.BeginRide();
+            Show(Page.VanRide);
+        }
+
         /// <summary>Lifts the night to the shift's afternoon behind a fade, then goes aboard (hosting or joining first if asked).</summary>
         private void Begin(Action connect)
         {
@@ -137,7 +174,18 @@ namespace CampfireFriends.Menu
 
             if (_clock != null) _clock.StartShift();
             connect?.Invoke();
-            Show(Page.Boarding);
+            if (_van == null || GameModes.Selected != GameMode.Story) Show(Page.Boarding);
+            else if (_wantsNetwork)
+            {
+                _waitingFor = 0;
+                Show(Page.VanReady);
+            }
+            else
+            {
+                _van.Prepare(null);
+                _van.BeginRide();
+                Show(Page.VanRide);
+            }
 
             if (fade != null) fade.FadeIn();
         }
@@ -150,7 +198,7 @@ namespace CampfireFriends.Menu
             if (_bell != null)
             {
                 bool docked = _ferry != null && _ferry.Ride.State == FerryState.Docked;
-                _bell.gameObject.SetActive(_started && docked);
+                _bell.gameObject.SetActive(_page == Page.Boarding && docked);
                 _bell.Interactable = _ferry != null && _ferry.MayRing;
                 _bell.Text = _ferry != null && _ferry.MayRing ? "RING THE BELL" : "WAITING FOR HOST";
             }
@@ -163,6 +211,11 @@ namespace CampfireFriends.Menu
                 case Page.Title: return "";
                 case Page.Modes: return "Story: Night 1, the first shift.\nCreative: build freely.";
                 case Page.Party: return $"{GameModes.DisplayName(GameModes.Selected)}. Alone, or with up to three friends?";
+                case Page.Characters: return "Choose your guard.";
+                case Page.VanReady:
+                    if (_session != null && _session.State == NetworkSessionState.Starting) return "Connecting…";
+                    return "Waiting for the crew…";
+                case Page.VanRide: return "";
                 case Page.Credits: return "CAMP ASHWOOD\nA Campfire Friends VR game.";
             }
 
@@ -183,6 +236,32 @@ namespace CampfireFriends.Menu
 
         private void Update()
         {
+            if (_page == Page.VanReady && _session != null)
+            {
+                if (_session.State == NetworkSessionState.Offline && !string.IsNullOrEmpty(_session.LastError))
+                {
+                    _started = false;
+                    Show(Page.Party);
+                    if (_note != null) _note.text = _session.LastError;
+                }
+                else if (Stories.Current is NetworkStory story && story.ArrivalPhase != VanPhase.Waiting)
+                {
+                    _van.Prepare(story);
+                    Show(Page.VanRide);
+                }
+                else if (_session.State == NetworkSessionState.Hosting)
+                {
+                    int crew = _session.PlayerCount;
+                    if (crew != _waitingFor)
+                    {
+                        _waitingFor = crew;
+                        _vanStartsAt = Time.unscaledTime + 10f;
+                    }
+                    if (crew == 4 || (crew > 0 && Time.unscaledTime >= _vanStartsAt)) StartHostVan();
+                }
+                else if (Time.frameCount % 30 == 0) Refresh();
+            }
+            if (_page == Page.VanRide && _van.Finished) Show(Page.Boarding);
             // Player count changes arrive through the session; the bell's permission can change on connect.
             if (_page == Page.Boarding && Time.frameCount % 30 == 0) Refresh();
         }

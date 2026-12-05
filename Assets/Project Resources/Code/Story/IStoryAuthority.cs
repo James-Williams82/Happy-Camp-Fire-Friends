@@ -49,6 +49,18 @@ namespace CampfireFriends.Story
 
         /// <summary>Only Story mode tells Night 1; Creative is just building.</summary>
         public static bool Running => GameModes.Active == GameMode.Story;
+        public static bool CanUseFieldTools => !Running ||
+            (Current != null && (Current.State.LocalEquipment & Night01Flag.MapInspected) != 0);
+
+        internal static (int Slot, int Roster) LocalTaskContext(IStoryAuthority story) =>
+            story is CampfireFriends.Network.NetworkStory network
+                ? network.LocalTaskContext : (0, Night01Tasks.AddCrewMember(0, 0, GuardIdentity.Local));
+
+        internal static IReadOnlyList<Night01Task> LocalTasks(IStoryAuthority story)
+        {
+            var (slot, roster) = LocalTaskContext(story);
+            return Night01Tasks.ForGuard(story.State, story.Sequence, slot, roster);
+        }
 
         /// <summary>The director asked for the time of day to move on: dusk for the perimeter walk, night for the finale.</summary>
         public static void Apply(Night01Request request)

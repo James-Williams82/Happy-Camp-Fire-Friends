@@ -182,18 +182,18 @@ namespace CampfireFriends.Locomotion.Editor
             image.name = "Map Image";
             Object.DestroyImmediate(image.GetComponent<Collider>());
             image.transform.SetParent(root, false);
-            image.transform.localPosition = new Vector3(-0.15f, 0f, 0f);
-            image.transform.localScale = new Vector3(0.5f, 0.333f, 1f);
+            image.transform.localPosition = new Vector3(-0.17f, 0f, 0f);
+            image.transform.localScale = new Vector3(0.62f, 0.4133333f, 1f);
             image.GetComponent<MeshRenderer>().sharedMaterial = MapMaterial();
 
             var dot = Bit(image.transform, "You Are Here", new Vector3(0f, 0f, -0.004f), Vector3.one, new Color(0.9f, 0.15f, 0.1f));
-            dot.transform.localScale = new Vector3(0.016f / 0.5f, 0.016f / 0.333f, 0.004f);
+            dot.transform.localScale = new Vector3(0.016f / 0.62f, 0.016f / 0.4133333f, 0.004f);
 
-            var card = Bit(root, "Task Card", new Vector3(0.27f, 0f, 0.002f), new Vector3(0.3f, 0.333f, 0.003f), new Color(0.86f, 0.82f, 0.7f));
+            var card = Bit(root, "Task Card", new Vector3(0.33f, 0f, 0.002f), new Vector3(0.3f, 0.4133333f, 0.003f), new Color(0.86f, 0.82f, 0.7f));
             var tasks = new GameObject("Tasks", typeof(TextMeshPro)).GetComponent<TextMeshPro>();
             tasks.transform.SetParent(root, false);
-            tasks.transform.localPosition = new Vector3(0.27f, 0f, -0.002f);
-            tasks.rectTransform.sizeDelta = new Vector2(0.27f, 0.31f);
+            tasks.transform.localPosition = new Vector3(0.33f, 0f, -0.002f);
+            tasks.rectTransform.sizeDelta = new Vector2(0.27f, 0.38f);
             tasks.fontSize = 0.17f;
             tasks.color = new Color(0.12f, 0.1f, 0.08f);
             tasks.alignment = TextAlignmentOptions.TopLeft;

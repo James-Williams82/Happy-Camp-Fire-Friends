@@ -15,7 +15,7 @@ MonoBehaviour:
   AppSettings:
     AppIdFusion: af0a0695-4cf4-4228-867c-7f4cfb8ff003
     AppIdChat: 
-    AppIdVoice: 
+    AppIdVoice: 0db57d42-a2d9-4151-865d-01eeda4db9a5
     AppVersion: 
     UseNameServer: 1
     FixedRegion: 

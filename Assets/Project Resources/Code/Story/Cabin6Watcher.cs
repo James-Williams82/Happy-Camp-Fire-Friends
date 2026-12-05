@@ -22,6 +22,8 @@ namespace CampfireFriends.Story
         private IConstructionBackend _backend;
         private OpeningCoverage _coverage;
 
+        internal Vector3 DoorwayPosition => ((Vector3)_min + (Vector3)_max) * (BuildGrid.DefaultCellSize * 0.5f);
+
         private void Awake() => _coverage = new OpeningCoverage(_min, _max, _through);
 
         protected override void OnFlag(Night01Flag flag, bool live) { }

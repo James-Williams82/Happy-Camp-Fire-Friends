@@ -25,7 +25,12 @@ namespace CampfireFriends.Story
 
         protected override void OnFlag(Night01Flag flag, bool live)
         {
-            if (flag != Flag || _open || _hinge == null) return;
+            if (flag == Flag) Open(live);
+        }
+
+        internal void Open(bool live)
+        {
+            if (_open || _hinge == null) return;
             _open = true;
             var open = _closed * Quaternion.Euler(_openEuler);
             if (!live) { _hinge.localRotation = open; return; }

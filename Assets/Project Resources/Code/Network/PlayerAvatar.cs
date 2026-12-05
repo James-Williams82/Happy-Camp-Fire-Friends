@@ -29,6 +29,8 @@ namespace CampfireFriends.Network
         [Networked] private Quaternion LeftRotation { get; set; }
         [Networked] private Vector3 RightPosition { get; set; }
         [Networked] private Quaternion RightRotation { get; set; }
+        [Networked] public Story.GuardCharacter Character { get; private set; }
+        [Networked] public NetworkBool CharacterReady { get; private set; }
 
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
@@ -58,6 +60,9 @@ namespace CampfireFriends.Network
             LeftRotation = input.LeftRotation;
             RightPosition = input.RightPosition;
             RightRotation = input.RightRotation;
+            Character = input.Character <= (byte)Story.GuardCharacter.Michael
+                ? (Story.GuardCharacter)input.Character : Story.GuardCharacter.Robert;
+            CharacterReady = true;
         }
 
         public override void Render()

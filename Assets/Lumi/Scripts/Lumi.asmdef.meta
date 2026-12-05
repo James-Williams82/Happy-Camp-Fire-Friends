@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 370f4a571ee276d4f94eff8aa6fa2984
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Scripts/Lumi.asmdef
+  uploadId: 732944

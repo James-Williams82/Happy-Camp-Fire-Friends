@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ab751ad2b24e22f4485575492d2c41c4
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Samples/HDRP Sample.unitypackage
+  uploadId: 732944

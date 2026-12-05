@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7042958460100f94dbc0f42521ac1f04
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Demo/Resources/Materials/Entrance.mat
+  uploadId: 755761

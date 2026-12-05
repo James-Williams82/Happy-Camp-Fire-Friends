@@ -117,7 +117,7 @@ namespace CampfireFriends.Story.Editor
 
             var locker = Interact(Child(props, "Flashlight Locker"), "Take a flashlight", Night01Flag.FlashlightCollected, repeatable: true);
             Interact(Child(props, "Clipboard Spot (work orders)"), "Read the work orders", Night01Flag.WorkOrderViewed);
-            Interact(Child(props, "Map Board"), "Study the map", Night01Flag.MapInspected);
+            Interact(Child(props, "Map Board"), "Take a map", Night01Flag.MapInspected, repeatable: true);
             Interact(Child(props, "Radio Spot"), "Check in on the radio", Night01Flag.RadioCheckIn);
 
             // The office's own light, on the security circuit.
@@ -186,17 +186,20 @@ namespace CampfireFriends.Story.Editor
             Interact(rec, "Switch on RECREATION", Night01Flag.RecCircuitOn, Night01Flag.GeneratorStarted, "The generator isn't running");
 
             Interact(Child(generator, "Fuel Feed"), "Pour in the fuel", Night01Flag.GeneratorFueled, Night01Flag.FuelCollected | Night01Flag.FuseInserted, "Fuse first, then fuel");
-            Interact(Child(generator, "Starter Pull"), "Pull the starter", Night01Flag.GeneratorStarted, Night01Flag.GeneratorFueled, "It needs fuel");
+            var starter = Interact(Child(generator, "Starter Pull"), "Pull the starter", Night01Flag.GeneratorStarted, Night01Flag.GeneratorFueled, "It needs fuel");
 
-            // The generator runs: a rumble that starts with it.
-            var hum = new GameObject("Generator Hum", typeof(AudioSource));
-            hum.transform.SetParent(generator, false);
-            hum.transform.position = Child(generator, "Generator Body").transform.position;
-            Spatial(hum.GetComponent<AudioSource>(), Clip("generator") ?? Clip("Amb_Rumble"), loop: true, volume: 0.6f, maxDistance: 30f);
-            hum.SetActive(false);
-            var runs = generator.gameObject.AddComponent<ShowOnFlag>();
-            SetValue(runs, "_flag", (long)Night01Flag.GeneratorStarted);
-            SetArray(runs, "_show", hum);
+            var emitter = new GameObject("Motor Audio", typeof(AudioSource));
+            emitter.transform.SetParent(generator, false);
+            emitter.transform.position = Child(generator, "Generator Body").transform.position;
+            var source = emitter.GetComponent<AudioSource>();
+            Spatial(source, null, volume: 0.6f, maxDistance: 30f);
+            source.spatialize = true;
+            var spatial = emitter.AddComponent<MetaXRAudioSource>();
+            spatial.EnableSpatialization = true;
+            spatial.EnableAcoustics = true;
+            var motor = emitter.AddComponent<MotorAudio>();
+            SetValue(motor, "_startFlag", (long)Night01Flag.GeneratorStarted);
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(starter.RejectedLocally, motor.FailToStart);
 
             // SE-01: the bucket falls from the far shelf. A real bucket where the camping pack has one.
             var placeholder = Child(props, "Bucket");
@@ -223,13 +226,15 @@ namespace CampfireFriends.Story.Editor
         /// <summary>Sequence 4: arriving at Cabin 6 (the watcher judges the boards).</summary>
         private static void Cabin6()
         {
-            Zone("Cabin 6", new Vector3(-2f, 1.5f, 26.5f), new Vector3(12f, 3f, 10f), Night01Flag.Cabin06Arrived, Night01Flag.SecurityCircuitOn);
+            Zone("Cabin 6", new Vector3(-2f, 1.5f, 26.5f), new Vector3(12f, 3f, 10f), Night01Flag.Cabin06Arrived,
+                Night01Flag.WorkOrderViewed | Night01Flag.RadioCheckIn | Night01Flag.FlashlightCollected);
         }
 
         /// <summary>Sequence 5: dusk; the dining-hall latch, an entry sign, the padlock, an optional hoop; the footsteps.</summary>
         private static void Perimeter()
         {
-            Interact(Find("Dining Hall Latch"), "Check the latch", Night01Flag.DiningHallInspected, Night01Flag.Cabin06Secured, "Cabin 6 first");
+            var briefing = Night01Flag.WorkOrderViewed | Night01Flag.RadioCheckIn | Night01Flag.FlashlightCollected;
+            Interact(Find("Dining Hall Latch"), "Check the latch", Night01Flag.DiningHallInspected, briefing, "Check in at the office first");
 
             var doors = Find("Dining Hall Doors (latch to check)").transform.position;
             var print = Box("Wet Boot Print", doors + new Vector3(-1.4f, -1.08f, -0.8f), new Vector3(0.14f, 0.01f, 0.32f), Mat("Camp_Mud"), _root);
@@ -240,7 +245,7 @@ namespace CampfireFriends.Story.Editor
             var gateAt = court + new Vector3(-9.5f, 0f, -3f);
             Box("Service Gate", gateAt + new Vector3(0f, 0.75f, 0f), new Vector3(0.08f, 1.5f, 2.4f), Mat("Camp_Wood"), _root);
             var padlock = Box("Service Gate Padlock", gateAt + new Vector3(0.08f, 1f, 0f), new Vector3(0.06f, 0.08f, 0.05f), Mat("Camp_Metal"), _root);
-            Interact(padlock, "Check the padlock", Night01Flag.PerimeterInspected, Night01Flag.Cabin06Secured);
+            Interact(padlock, "Check the padlock", Night01Flag.PerimeterInspected, briefing, "Check in at the office first");
 
             Interact(Find("Basketball (flat)"), "Bounce the ball", Night01Flag.LeisureNoticed);
 
@@ -258,7 +263,8 @@ namespace CampfireFriends.Story.Editor
         /// <summary>Sequence 6: on the way back, three knocks from inside Cabin 6, then the impact.</summary>
         private static void Finale()
         {
-            Zone("Knock Corridor", new Vector3(0f, 1.5f, 26.5f), new Vector3(9f, 3f, 12f), Night01Flag.CabinKnocksPlayed, Night01Flag.DiningHallInspected | Night01Flag.PerimeterInspected);
+            Zone("Knock Corridor", new Vector3(0f, 1.5f, 26.5f), new Vector3(9f, 3f, 12f), Night01Flag.CabinKnocksPlayed,
+                Night01Flag.DiningHallInspected | Night01Flag.PerimeterInspected | Night01Flag.SecurityCircuitOn | Night01Flag.Cabin06Secured);
 
             var inside = new Vector3(-4.2f, 1.2f, 26.5f);
             var knocks = Sound("Knocks", inside, Night01Flag.CabinKnocksPlayed, null, delay: 0.6f, maxDistance: 35f);

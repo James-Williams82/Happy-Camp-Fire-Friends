@@ -12,5 +12,6 @@ namespace CampfireFriends.Network
         public Quaternion LeftRotation;
         public Vector3 RightPosition;
         public Quaternion RightRotation;
+        public byte Character;
     }
 }

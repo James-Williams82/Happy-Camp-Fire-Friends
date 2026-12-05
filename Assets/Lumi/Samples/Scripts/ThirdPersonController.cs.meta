@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 942f5a8b5af79f64cadbf6c978818f74
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Samples/Scripts/ThirdPersonController.cs
+  uploadId: 732944

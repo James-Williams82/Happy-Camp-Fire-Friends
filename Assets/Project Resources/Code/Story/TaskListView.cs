@@ -11,6 +11,8 @@ namespace CampfireFriends.Story
 
         private Night01Sequence _drawn = (Night01Sequence)(-1);
         private long _drawnFlags = -1;
+        private Night01Flag _drawnEquipment;
+        private (int Slot, int Roster) _drawnSeat;
 
         protected override void OnFlag(Night01Flag flag, bool live) { }
 
@@ -23,12 +25,23 @@ namespace CampfireFriends.Story
                 _drawnFlags = -1;
                 return;
             }
-            if (Story.Sequence == _drawn && Story.State.Flags == _drawnFlags) return;
+            var seat = Stories.LocalTaskContext(Story);
+            if (Story.Sequence == _drawn && Story.State.Flags == _drawnFlags
+                && Story.State.LocalEquipment == _drawnEquipment && seat == _drawnSeat) return;
             _drawn = Story.Sequence;
             _drawnFlags = Story.State.Flags;
+            _drawnEquipment = Story.State.LocalEquipment;
+            _drawnSeat = seat;
 
-            var sb = new StringBuilder($"<b>TONIGHT</b>\n<size=75%>{Night01Tasks.Title(_drawn)}</size>\n\n");
-            foreach (var task in Night01Tasks.For(Story.State, _drawn))
+            var tasks = Night01Tasks.ForGuard(Story.State, _drawn, seat.Slot, seat.Roster);
+            if (tasks.Count == 0)
+            {
+                _text.text = "<b>TONIGHT</b>\n\nNo assignment for you right now.";
+                return;
+            }
+
+            var sb = new StringBuilder($"<b>TONIGHT</b>\n<size=75%>{Night01Tasks.GuardTitle(_drawn)}</size>\n\n");
+            foreach (var task in tasks)
                 sb.Append(task.Done ? $"<color=#8a8a7a><s>[x] {task.Text}</s></color>\n" : $"[  ] {task.Text}\n");
             _text.text = sb.ToString();
         }

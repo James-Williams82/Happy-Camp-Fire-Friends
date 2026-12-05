@@ -14,8 +14,9 @@ namespace CampfireFriends.Network
 
         [Networked] private byte State { get; set; }
         [Networked] private float UnderWay { get; set; }
+        [Networked] private NetworkBool TapeArmed { get; set; }
 
-        public bool MayRing => HasStateAuthority;
+        public bool MayRing => HasStateAuthority && (Story.Stories.Current is not NetworkStory story || story.CrewOutOfVan);
 
         public override void Spawned()
         {
@@ -23,7 +24,7 @@ namespace CampfireFriends.Network
             _ferry.Authority = this;
 
             if (HasStateAuthority) Share();
-            else _ferry.Sync((FerryState)State, UnderWay);
+            else Follow();
         }
 
         public override void Despawned(NetworkRunner runner, bool hasState)
@@ -40,16 +41,25 @@ namespace CampfireFriends.Network
 
         public override void Render()
         {
-            if (!HasStateAuthority && _ferry != null) _ferry.Sync((FerryState)State, UnderWay);
+            if (!HasStateAuthority && _ferry != null) Follow();
         }
 
         public void RequestBell() => RPC_RingBell();
+        public void RequestTape() => RPC_PlayTape();
+
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        private void RPC_PlayTape()
+        {
+            if (_ferry == null) return;
+            _ferry.ArmTape();
+            Share();
+        }
 
         [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
         private void RPC_RingBell(RpcInfo info = default)
         {
             // The host's call: guests can't send everyone off early.
-            if (!info.IsInvokeLocal || _ferry == null) return;
+            if (!info.IsInvokeLocal || _ferry == null || !MayRing) return;
             _ferry.CastOff();
             Share();
         }
@@ -58,6 +68,13 @@ namespace CampfireFriends.Network
         {
             State = (byte)_ferry.Ride.State;
             UnderWay = _ferry.Ride.UnderWay;
+            TapeArmed = _ferry.TapeArmed;
+        }
+
+        private void Follow()
+        {
+            _ferry.SyncTape(TapeArmed);
+            _ferry.Sync((FerryState)State, UnderWay);
         }
     }
 }

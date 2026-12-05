@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8d37307884628ae498d66561aeaf8eaa
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 283533
+  packageName: Blaze AI Engine - Predator
+  packageVersion: 1.3.0
+  assetPath: Assets/Blaze AI/Modules/Predator/Demo/Resources/Models/Table/Mat.1.mat
+  uploadId: 755761

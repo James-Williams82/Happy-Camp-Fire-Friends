@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
     "com.meta.xr.mrutilitykit": "207.0.1",
     "com.meta.xr.sdk.audio": "83.0.1",
     "com.meta.xr.sdk.core": "207.0.1",

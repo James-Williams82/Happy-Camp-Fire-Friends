@@ -10,6 +10,7 @@ namespace CampfireFriends.Arrival
         bool MayRing { get; }
 
         void RequestBell();
+        void RequestTape();
     }
 
     /// <summary>
@@ -34,6 +35,7 @@ namespace CampfireFriends.Arrival
         public FerryRide Ride { get; private set; }
         public IFerryAuthority Authority { get; set; }
         public Transform ArrivalPoint => _arrivalPoint;
+        public bool TapeArmed { get; private set; }
 
         /// <summary>This player may ring the bell: alone, or as the host.</summary>
         public bool MayRing => Authority == null || Authority.MayRing;
@@ -67,6 +69,19 @@ namespace CampfireFriends.Arrival
             StateChanged?.Invoke(Ride.State);
             return true;
         }
+
+        public void PlayTape()
+        {
+            if (Authority != null) Authority.RequestTape();
+            else ArmTape();
+        }
+
+        public void ArmTape()
+        {
+            if (Ride.State != FerryState.Arrived) TapeArmed = true;
+        }
+
+        public void SyncTape(bool armed) => TapeArmed = armed;
 
         /// <summary>Runs the ride forward. The authority only.</summary>
         public void Tick(float seconds)

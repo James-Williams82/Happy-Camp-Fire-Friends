@@ -1,0 +1,1 @@
+C:\Users\james\Documents\GitHub\Happy-Camp-Fire-Friends\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\2z7ce1r4\obj\arm64-v8a

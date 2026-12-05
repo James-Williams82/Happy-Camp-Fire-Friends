@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: b79357e880a4d8c44b7854f7e8b925c3
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302308
+  packageName: Lumi - Light and Shadow Detection
+  packageVersion: 1.1.2
+  assetPath: Assets/Lumi/Samples/BIRP Sample.unitypackage
+  uploadId: 732944
